@@ -1,0 +1,46 @@
+{
+    "resumo bitcoin": {
+        "valor medio": [
+            623399.0
+        ],
+        "valor minimo": [
+            622033.0
+        ],
+        "valor maximo": [
+            624082.0
+        ]
+    },
+    "resumo etherium": {
+        "valor medio": [
+            24344.75
+        ],
+        "valor minimo": [
+            24266.83
+        ],
+        "valor maximo": [
+            24383.71
+        ]
+    },
+    "resumo dogecoin": {
+        "valor medio": [
+            1.4915
+        ],
+        "valor minimo": [
+            1.4751
+        ],
+        "valor maximo": [
+            1.4997
+        ]
+    },
+    "resumo ouro": {
+        "valor medio": [
+            19308.533333333336
+        ],
+        "valor minimo": [
+            19308.0
+        ],
+        "valor maximo": [
+            19308.8
+        ]
+    }
+}

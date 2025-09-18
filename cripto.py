@@ -17,7 +17,7 @@ class CryptoTraker:
         #print(data_atual)
         hora_atual = data_atual[11:-13]
 
-        if hora_atual == '00':
+        if hora_atual == '10':
 
             return True
         
@@ -91,53 +91,53 @@ class CryptoTraker:
             valores_dia_etherium = list()
             valores_dia_ouro = list()
 
-            resumo_diario = {'resumo bitcoin':{'valor médio':[],'valor mínimo':[],'valor máximo':[]},
-                             'resumo etherium':{'valor médio':[],'valor mínimo':[],'valor máximo':[]},
-                             'resumo dogecoin':{'valor médio':[],'valor mínimo':[],'valor máximo':[]},
-                             'resumo ouro':{'valor médio':[],'valor mínimo':[],'valor máximo':[]}}
+            resumo_diario = {'resumo bitcoin':{'valor medio':[],'valor minimo':[],'valor maximo':[]},
+                             'resumo etherium':{'valor medio':[],'valor minimo':[],'valor maximo':[]},
+                             'resumo dogecoin':{'valor medio':[],'valor minimo':[],'valor maximo':[]},
+                             'resumo ouro':{'valor medio':[],'valor minimo':[],'valor maximo':[]}}
 
             data_atual = str(datetime.now())
-            dia_atual = data_atual[5:-19]
+            dia_atual = data_atual[8:-16]
 
             for i in range(len(self._base_dados['bitcoin']['data'])):
 
-                if str(self._base_dados['bitcoin']['data'][i][5:-19]) == dia_atual:
+                if str(self._base_dados['bitcoin']['data'][i][8:-16]) == dia_atual:
 
                     valores_dia_bitcoin.append(float(self._base_dados['bitcoin']['valor'][i]))
                     
             for i in range(len(self._base_dados['etherium']['data'])):
 
-                if str(self._base_dados['etherium']['data'][i][5:-19]) == dia_atual:
+                if str(self._base_dados['etherium']['data'][i][8:-16]) == dia_atual:
 
                     valores_dia_etherium.append(float(self._base_dados['etherium']['valor'][i]))
 
             for i in range(len(self._base_dados['dogecoin']['data'])):
 
-                if str(self._base_dados['dogecoin']['data'][i][5:-19]) == dia_atual:
+                if str(self._base_dados['dogecoin']['data'][i][8:-16]) == dia_atual:
 
                     valores_dia_dogecoin.append(float(self._base_dados['dogecoin']['valor'][i]))
 
             for i in range(len(self._base_dados['ouro']['data'])):
 
-                if str(self._base_dados['ouro']['data'][i][5:-19]) == dia_atual:
+                if str(self._base_dados['ouro']['data'][i][8:-16]) == dia_atual:
 
                     valores_dia_ouro.append(float(self._base_dados['ouro']['valor'][i]))
 
-            resumo_diario['resumo bitcoin']['valor médio'].append(np.mean(np.array(valores_dia_bitcoin)))
-            resumo_diario['resumo bitcoin']['valor mínimo'].append(np.min(np.array(valores_dia_bitcoin)))
-            resumo_diario['resumo bitcoin']['valor máximo'].append(np.max(np.array(valores_dia_bitcoin)))
+            resumo_diario['resumo bitcoin']['valor medio'].append(np.mean(np.array(valores_dia_bitcoin)))
+            resumo_diario['resumo bitcoin']['valor minimo'].append(np.min(np.array(valores_dia_bitcoin)))
+            resumo_diario['resumo bitcoin']['valor maximo'].append(np.max(np.array(valores_dia_bitcoin)))
 
-            resumo_diario['resumo etherium']['valor médio'].append(np.mean(np.array(valores_dia_etherium)))
-            resumo_diario['resumo etherium']['valor mínimo'].append(np.min(np.array(valores_dia_etherium)))
-            resumo_diario['resumo etherium']['valor máximo'].append(np.max(np.array(valores_dia_etherium)))
+            resumo_diario['resumo etherium']['valor medio'].append(np.mean(np.array(valores_dia_etherium)))
+            resumo_diario['resumo etherium']['valor minimo'].append(np.min(np.array(valores_dia_etherium)))
+            resumo_diario['resumo etherium']['valor maximo'].append(np.max(np.array(valores_dia_etherium)))
 
-            resumo_diario['resumo dogecoin']['valor médio'].append(np.mean(np.array(valores_dia_dogecoin)))
-            resumo_diario['resumo dogecoin']['valor mínimo'].append(np.min(np.array(valores_dia_dogecoin)))
-            resumo_diario['resumo dogecoin']['valor máximo'].append(np.max(np.array(valores_dia_dogecoin)))
+            resumo_diario['resumo dogecoin']['valor medio'].append(np.mean(np.array(valores_dia_dogecoin)))
+            resumo_diario['resumo dogecoin']['valor minimo'].append(np.min(np.array(valores_dia_dogecoin)))
+            resumo_diario['resumo dogecoin']['valor maximo'].append(np.max(np.array(valores_dia_dogecoin)))
 
-            resumo_diario['resumo ouro']['valor médio'].append(np.mean(np.array(valores_dia_ouro)))
-            resumo_diario['resumo ouro']['valor mínimo'].append(np.min(np.array(valores_dia_ouro)))
-            resumo_diario['resumo ouro']['valor máximo'].append(np.max(np.array(valores_dia_ouro)))
+            resumo_diario['resumo ouro']['valor medio'].append(np.mean(np.array(valores_dia_ouro)))
+            resumo_diario['resumo ouro']['valor minimo'].append(np.min(np.array(valores_dia_ouro)))
+            resumo_diario['resumo ouro']['valor maximo'].append(np.max(np.array(valores_dia_ouro)))
 
             nome_arquivp = f'resumo_dia_{dia_atual}.json'
 
@@ -188,11 +188,11 @@ class CryptoTraker:
     async def alerta(self):
 
         data_atual = str(datetime.now())
-        dia_atual = data_atual[5:-19]
+        dia_atual = data_atual[8:-16]
         
         for i in range(len(self._base_dados['bitcoin']['valor'])):
 
-            if self._base_dados['bitcoin']['data'][i][5:-19] == dia_atual:
+            if self._base_dados['bitcoin']['data'][i][8:-16] == dia_atual:
 
                 #nessa condição abaixo eu estou testando se o valor atual de cada item da lista de valores no bitcoin subiu ou diminuiu 10%
                 if float(self._base_dados['bitcoin']['valor'][i]) >= (float(self._base_dados['bitcoin']['valor'][i - 1]) + float(self._base_dados['bitcoin']['valor'][i -1]) / 10) or float(self._base_dados['bitcoin']['valor'][i]) <= (float(self._base_dados['bitcoin']['valor'][i - 1]) + float(self._base_dados['bitcoin']['valor'][i -1]) / 10): 
@@ -202,7 +202,7 @@ class CryptoTraker:
         
         for i in range(len(self._base_dados['etherium']['valor'])):
 
-            if self._base_dados['etherium']['data'][i][5:-19] == dia_atual:
+            if self._base_dados['etherium']['data'][i][8:-16] == dia_atual:
 
                 #nessa condição abaixo eu estou testando se o valor atual de cada item da lista de valores no etherium subiu ou diminuiu 10%
                 if float(self._base_dados['etherium']['valor'][i]) >= (float(self._base_dados['etherium']['valor'][i - 1]) + float(self._base_dados['etherium']['valor'][i -1]) / 10) or float(self._base_dados['etherium']['valor'][i]) <= (float(self._base_dados['etherium']['valor'][i - 1]) + float(self._base_dados['etherium']['valor'][i -1] / 10)): 
@@ -212,7 +212,7 @@ class CryptoTraker:
 
         for i in range(len(self._base_dados['dogecoin']['valor'])):
 
-            if self._base_dados['dogecoin']['data'][i][5:-19] == dia_atual:
+            if self._base_dados['dogecoin']['data'][i][8:-16] == dia_atual:
 
                 #nessa condição abaixo eu estou testando se o valor atual de cada item da lista de valores no dogecoin subiu ou diminuiu 10%
                 if float(self._base_dados['dogecoin']['valor'][i]) >= ((float(self._base_dados['dogecoin']['valor'][i - 1]) + float(self._base_dados['dogecoin']['valores'][i -1])) / 10) or float(self._base_dados['dogecoin']['valor'][i]) <= ((float(self._base_dados['dogecoin']['valor'][i - 1]) + float(self._base_dados['dogecoin']['valor'][i -1])) / 10): 
@@ -222,7 +222,7 @@ class CryptoTraker:
         
         for i in range(len(self._base_dados['ouro']['valor'])):
 
-            if self._base_dados['ouro']['data'][i][5:-19] == dia_atual:
+            if self._base_dados['ouro']['data'][i][8:-16] == dia_atual:
 
                 #nessa condição abaixo eu estou testando se o valor atual de cada item da lista de valores no ouro subiu ou diminuiu 10%
                 if float(self._base_dados['ouro']['valor'][i]) >= ((float(self._base_dados['ouro']['valor'][i - 1]) + float(self._base_dados['ouro']['valor'][i -1])) / 10) or float(self._base_dados['ouro']['valor'][i]) <= ((float(self._base_dados['ouro']['valor'][i - 1]) + float(self._base_dados['ouro']['valor'][i -1])) / 10): 
@@ -259,14 +259,14 @@ class CryptoTraker:
 
         print(f'coletando dados... {datetime.now()}')
         await self.coleta_dados()
-        await asyncio.sleep(300)
+        await asyncio.sleep(10) # aqui eu defino quanto tempo ele vai esperar para fazer uma nova iteração
         print("Dados coletados!")
-
-        await self.plota_grafico()
 
         await self.calcula_resumo_diario()
 
         await self.alerta()
+
+        await self.plota_grafico()
 
 
         

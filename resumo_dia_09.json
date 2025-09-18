@@ -1,0 +1,46 @@
+{
+    "resumo bitcoin": {
+        "valor m\u00e9dio": [
+            619297.5217391305
+        ],
+        "valor m\u00ednimo": [
+            598185.0
+        ],
+        "valor m\u00e1ximo": [
+            625199.0
+        ]
+    },
+    "resumo etherium": {
+        "valor m\u00e9dio": [
+            24752.69695652174
+        ],
+        "valor m\u00ednimo": [
+            23127.24
+        ],
+        "valor m\u00e1ximo": [
+            25361.87
+        ]
+    },
+    "resumo dogecoin": {
+        "valor m\u00e9dio": [
+            1.4854782608695651
+        ],
+        "valor m\u00ednimo": [
+            1.1569
+        ],
+        "valor m\u00e1ximo": [
+            1.5999
+        ]
+    },
+    "resumo ouro": {
+        "valor m\u00e9dio": [
+            19485.3347826087
+        ],
+        "valor m\u00ednimo": [
+            19308.0
+        ],
+        "valor m\u00e1ximo": [
+            19512.2
+        ]
+    }
+}
